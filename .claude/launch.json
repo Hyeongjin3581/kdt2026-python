@@ -12,6 +12,13 @@
       "runtimeExecutable": "C:\\Users\\poll3\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
       "runtimeArgs": ["-m", "http.server", "5500", "--directory", "project"],
       "port": 5500
+    },
+    {
+      "name": "helmet-api",
+      "runtimeExecutable": "py",
+      "runtimeArgs": ["-3.12", "-m", "uvicorn", "onnx:app", "--port", "8013"],
+      "cwd": "day23",
+      "port": 8013
     }
   ]
 }
