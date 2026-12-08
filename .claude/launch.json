@@ -4,21 +4,66 @@
     {
       "name": "apt-api",
       "runtimeExecutable": "C:\\Users\\poll3\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
-      "runtimeArgs": ["project/AppStart.py"],
+      "runtimeArgs": [
+        "project/AppStart.py"
+      ],
       "port": 8000
     },
     {
       "name": "apt-web",
       "runtimeExecutable": "C:\\Users\\poll3\\AppData\\Local\\Python\\pythoncore-3.15-64\\python.exe",
-      "runtimeArgs": ["-m", "http.server", "5500", "--directory", "project"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5500",
+        "--directory",
+        "project"
+      ],
       "port": 5500
     },
     {
       "name": "helmet-api",
       "runtimeExecutable": "py",
-      "runtimeArgs": ["-3.12", "-m", "uvicorn", "onnx:app", "--port", "8013"],
+      "runtimeArgs": [
+        "-3.12",
+        "-m",
+        "uvicorn",
+        "onnx:app",
+        "--port",
+        "8013"
+      ],
       "cwd": "day23",
       "port": 8013
+    },
+    {
+      "name": "smoke-api-mock",
+      "runtimeExecutable": "py",
+      "runtimeArgs": [
+        "-3.12",
+        "C:\\Users\\poll3\\AppData\\Local\\Temp\\claude\\5cb0bdfba6932351\\8266f9cd-c8c2-41f6-944a-27e14cd3db0c\\scratchpad\\mock_smoke_server.py",
+        "C:\\Users\\poll3\\Desktop\\kdt2026-python\\day24"
+      ],
+      "port": 8000
+    },
+    {
+      "name": "smoke-api",
+      "runtimeExecutable": "py",
+      "runtimeArgs": [
+        "-3.12",
+        "AppStart.py"
+      ],
+      "cwd": "day24",
+      "port": 8000
+    },
+    {
+      "name": "smoke-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "cwd": "day24/frontend",
+      "port": 5173
     }
   ]
 }

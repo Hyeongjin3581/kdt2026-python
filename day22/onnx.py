@@ -15,6 +15,7 @@ input_name = session.get_inputs()[0].name # 모델 입력 이름 ( 코랩에서 
 
 if __name__ == "__main__":
     uvicorn.run('onnx:app', host="127.0.0.1", port=8000, reload=True)
+    
 # 2) 업로드 파일 REST
 @app.post("/onnx") # 자바 : 타입 변수명 , # 파이썬 변수명 : 타입명
 async def onnx( file: UploadFile ) : # UploadFile 객체로 비동기

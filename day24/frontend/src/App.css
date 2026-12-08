@@ -1,0 +1,148 @@
+:root {
+  --bg: #f3f4f6;
+  --card: #ffffff;
+  --text: #1f2328;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --danger: #dc2626;
+  --warn: #ea8a00;
+  --info: #2563eb;
+  --ok: #16a34a;
+  --nose: #a855f7;
+  --wrist: #06b6d4;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Pretendard', 'Noto Sans KR', system-ui, sans-serif; background: var(--bg); color: var(--text); }
+h2 { font-size: 16px; margin: 0 0 12px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; line-height: 1.6; margin: 0 0 12px; }
+
+.page { max-width: 1120px; margin: 0 auto; padding: 28px 16px 56px; }
+.header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 20px; }
+.eyebrow { margin: 0; font-size: 13px; font-weight: 700; color: var(--danger); letter-spacing: .02em; }
+.header h1 { font-size: 28px; margin: 4px 0 6px; }
+.desc { margin: 0; color: var(--muted); font-size: 14px; }
+.mock-badge { flex-shrink: 0; padding: 4px 10px; border-radius: 999px; background: #fef3c7; color: #92400e; font-size: 12px; font-weight: 700; }
+
+/* 2단 배치 ( 화면이 좁으면 1단 ) */
+.layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+.side { display: flex; flex-direction: column; gap: 16px; }
+.card { background: var(--card); border-radius: 16px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+
+/* 업로드 */
+.dropzone { border: 2px dashed #cbd5e1; border-radius: 12px; padding: 56px 16px; text-align: center; cursor: pointer; transition: .15s; }
+.dropzone:hover, .dropzone.dragging { border-color: var(--danger); background: #fef2f2; }
+.dropzone-icon { font-size: 40px; }
+.dropzone-title { margin: 10px 0 4px; font-weight: 700; }
+.dropzone-sub { margin: 0; font-size: 13px; color: var(--muted); }
+.actions { display: flex; gap: 8px; margin-top: 14px; }
+button { font: inherit; cursor: pointer; border: 0; border-radius: 10px; }
+.primary { flex: 1; padding: 14px; background: var(--text); color: #fff; font-size: 16px; font-weight: 700; }
+.primary:disabled { background: #d1d5db; cursor: default; }
+.secondary { padding: 14px 18px; background: #eef0f3; color: var(--text); font-weight: 600; }
+.error { margin: 12px 0 0; color: var(--danger); font-size: 14px; }
+
+/* 사진 위 박스 · 점 */
+.result-image { position: relative; border-radius: 12px; overflow: hidden; background: #111; display: flex; justify-content: center; }
+.frame { position: relative; display: inline-block; max-width: 100%; }
+.frame img { display: block; max-width: 100%; max-height: 70vh; }
+.box { position: absolute; border: 3px solid; border-radius: 3px; }
+.box span { position: absolute; top: -22px; left: -3px; padding: 2px 6px; font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap; border-radius: 3px; }
+.box.person { border: 2px dashed rgba(255,255,255,.85); box-shadow: 0 0 0 1px rgba(0,0,0,.35); }
+.box.person span { background: rgba(0,0,0,.55); }
+.box.cig.face { border-color: var(--danger); } .box.cig.face span { background: var(--danger); }
+.box.cig.none { border-color: var(--info); } .box.cig.none span { background: var(--info); }
+.box.cig.face { animation: pulse 1s ease-in-out infinite; }
+/* 얼굴 박스 : 이 안으로 담배가 들어오면 흡연 중 */
+.box.facebox { border: 2px dashed var(--nose); background: rgba(168,85,247,.12); }
+.box.facebox span { background: var(--nose); top: auto; bottom: -22px; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(220,38,38,.35); } }
+.point { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.3); }
+.point span { position: absolute; left: 16px; top: -4px; padding: 1px 5px; border-radius: 3px; font-size: 11px; font-weight: 700; color: #fff; background: rgba(0,0,0,.6); white-space: nowrap; }
+.point.nose { background: var(--nose); }
+.point.face-pt { width: 10px; height: 10px; margin: -5px 0 0 -5px; background: var(--wrist); }
+
+/* 분석 중 스캔 효과 */
+.scanning { position: absolute; inset: 0; background: rgba(0,0,0,.35); display: flex; align-items: flex-end; justify-content: center; }
+.scanning p { margin: 0 0 16px; padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,.6); color: #fff; font-size: 13px; }
+.scan-line { position: absolute; left: 0; right: 0; height: 3px; background: #f87171; box-shadow: 0 0 12px #f87171; animation: scan 1.4s linear infinite; }
+@keyframes scan { from { top: 0; } to { top: 100%; } }
+
+/* 경고 문구 */
+.status-card { border-radius: 16px; padding: 20px; color: #fff; }
+.status-card.idle { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.status-card.idle .status-message { color: var(--muted); }
+.status-card.danger { background: var(--danger); animation: alert .6s ease-in-out 3; }
+.status-card.warn { background: var(--warn); }
+.status-card.info { background: var(--info); }
+.status-card.ok { background: var(--ok); }
+@keyframes alert { 50% { transform: scale(1.02); filter: brightness(1.15); } }
+.status-head { display: flex; align-items: center; gap: 12px; }
+.status-icon { font-size: 36px; }
+.status-title { margin: 0; font-size: 26px; font-weight: 800; }
+.status-desc { margin: 2px 0 0; font-size: 13px; opacity: .9; }
+.status-message { margin: 12px 0 0; font-size: 16px; line-height: 1.55; font-weight: 600; }
+
+/* 상세 결과 */
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.stat { background: #f8fafc; border-radius: 10px; padding: 12px; text-align: center; }
+.stat b { display: block; font-size: 26px; }
+.stat span { font-size: 13px; color: var(--muted); }
+.cig-list { list-style: none; margin: 12px 0 0; padding: 0; }
+.cig-list li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.cig-list .tag { margin-left: auto; }
+.sw { width: 14px; height: 10px; border: 3px solid; border-radius: 2px; }
+.sw.face { border-color: var(--danger); } .sw.none { border-color: var(--info); }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap; }
+.tag.face, .tag.danger { background: var(--danger); }
+.tag.warn { background: var(--warn); }
+.tag.none, .tag.info { background: var(--info); }
+.tag.ok { background: var(--ok); }
+.toggles { display: flex; gap: 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; }
+.toggles label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+
+/* 판단 기준 */
+.rules ol { margin: 0; padding: 0; list-style: none; }
+.rules li { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px; }
+.rules .tag { min-width: 72px; text-align: center; }
+
+.notice { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+
+/* 등록 기록 */
+.records { margin-top: 28px; }
+.records-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.small-inline { font-size: 13px; }
+.record-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.record { background: var(--card); border-radius: 14px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.06); border-top: 4px solid; }
+.record.danger { border-color: var(--danger); } .record.warn { border-color: var(--warn); }
+.record.info { border-color: var(--info); } .record.ok { border-color: var(--ok); }
+.record-img { position: relative; background: #111; }
+.record-img img { width: 100%; height: 150px; object-fit: cover; display: block; }
+.record-img .tag { position: absolute; left: 8px; top: 8px; }
+.record-info { padding: 10px 12px 12px; }
+.record-meta { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+.record-meta b { color: var(--text); }
+.record dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.record dl div { background: #f8fafc; border-radius: 8px; padding: 6px 8px; }
+.record dt { font-size: 11px; color: var(--muted); }
+.record dd { margin: 2px 0 0; font-size: 16px; font-weight: 700; }
+.record dd.strong { color: var(--danger); }
+
+/* [확인용] 낮은 확률 담배 후보 + 진단 */
+.box.cand { border: 2px dashed #facc15; }
+.box.cand span { background: #a16207; }
+.sw.cand { border-color: #facc15; border-style: dashed; }
+.tag.cand { background: #a16207; }
+.stats.three { grid-template-columns: repeat(3, 1fr); }
+.stats.three .stat span { font-size: 12px; }
+.diagnose { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.55; font-weight: 600; }
+.diagnose.ok { background: #dcfce7; color: #166534; }
+.diagnose.warn { background: #fef3c7; color: #92400e; }
+.diagnose.none { background: #fee2e2; color: #991b1b; }
+.toggles { flex-wrap: wrap; }
+
+/* 얼굴 주변 확대 탐지 영역 */
+.box.zoom { border: 2px dotted #fde047; }
+.box.zoom span { background: #854d0e; top: -22px; right: -2px; left: auto; }
+.zoom-note { margin: 8px 0 0; }
